@@ -1,0 +1,28 @@
+{
+  "name": "@repo/api",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "build": "bun build --compile ./src/index.ts --outfile=./dist/server --external better-sqlite3 --external tedious --external oracledb --external mysql --external mysql2 --external sqlite3",
+    "start": "./dist/server"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/pg": "^8.20.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "knex": "^3.2.10",
+    "pg": "^8.21.0",
+    "zod": "^4.4.3"
+  }
+}
