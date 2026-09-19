@@ -147,6 +147,46 @@ bun exec turbo link
 bun exec turbo link
 ```
 
+## Versioning
+
+This project's dependencies are periodically bumped to the latest stable release available for each package. The table below tracks the most recent pass.
+
+### 2026-09-19
+
+All workspaces (`root`, `apps/api`, `apps/front`) were updated to the latest stable versions available on npm at the time.
+
+| Package | Workspace | Before | After |
+|---|---|---|---|
+| `prettier` | root | `^3.7.4` | `^3.9.8` |
+| `turbo` | root | `^2.9.14` | `^2.11.2` |
+| `typescript` | root | `5.9.2` | `5.9.3` |
+| `knex` | api | `^3.2.10` | `^3.3.0` |
+| `pg` | api | `^8.21.0` | `^8.23.0` |
+| `zod` | api | `^4.4.3` | `^4.6.5` |
+| `@types/pg` | api | `^8.20.0` | `^8.23.1` |
+| `react` / `react-dom` | front | `^19.2.6` | `^19.3.0` |
+| `@types/react` / `@types/react-dom` | front | `^19.2.14` / `^19.2.3` | `^19.3.0` |
+| `@types/node` | front | `^24.12.3` | `^26.6.2` |
+| `@vitejs/plugin-react` | front | `^6.0.1` | `^6.1.1` |
+| `eslint` | front | `^10.3.0` | `^10.11.0` |
+| `eslint-plugin-react-refresh` | front | `^0.5.2` | `^0.5.7` |
+| `globals` | front | `^17.6.0` | `^17.12.0` |
+| `typescript` | front | `~6.0.2` | `~6.0.3` |
+| `typescript-eslint` | front | `^8.59.2` | `^8.70.0` |
+| `vite` | front | `^8.0.12` | `^8.3.0` |
+
+`cors`, `express`, `@types/cors`, `@types/express`, `@eslint/js` and `eslint-plugin-react-hooks` were already on their latest stable release and required no change.
+
+**Held back on purpose:** `typescript` was **not** bumped to the newly released `7.0.2` in any workspace. `typescript-eslint@8.70.0` (used by `apps/front`) currently only supports `typescript` `>=4.8.4 <6.1.0`, so upgrading would have broken linting. `typescript` stays on the latest `5.x`/`6.0.x` line until `typescript-eslint` adds v7 support.
+
+**Codebase changes required by this update:**
+
+- `apps/api`: `knex@3.3.0` introduced a new `mariadb` dialect. Since `mariadb` isn't a project dependency, `bun build` tried to bundle it and failed with `Could not resolve: "mariadb/callback"`. Fixed by adding `--external mariadb` to the `build` script in `apps/api/package.json`, alongside the other optional DB drivers that were already externalized (`better-sqlite3`, `tedious`, `oracledb`, `mysql`, `mysql2`, `sqlite3`).
+
+No other source code changes were needed — `apps/front` builds and lints cleanly against the new versions.
+
+**Known pre-existing gap (unrelated to this update):** `apps/api`'s `lint` script invokes `eslint`, but the package has no `eslint` dependency or `eslint.config.js`, so `bun run lint` fails with `eslint: command not found`. This predates this changelog entry and was not introduced by it.
+
 ## Useful Links
 
 Learn more about the power of Turborepo:
